@@ -1,46 +1,76 @@
 #![allow(unused)]
 
-mod networking;
-mod encryption;
 mod compression;
+mod encryption;
 mod file_handling;
 
-use std::path::PathBuf;
 use std::fs::File;
 use std::io::{self, BufReader, BufWriter, Read, Write};
+use std::path::PathBuf;
 use std::str::FromStr;
 
 use argon2::password_hash::Output;
-use compression::Operation;
+use compression::gzip::gzip_autodetect_original_filename;
+use compression::CompressionOperation;
 use encryption::keygen::{generate_raw_symmetric_key, generate_salt};
+use file_handling::file_screener::{CompressionType, COMPRESSED_FILE_TYPE};
 use infer::get_from_path;
 
-//use hex;
+use clap::{command, Parser, Subcommand, ValueEnum};
+use phf::phf_map;
+use rpassword;
+
+#[derive(Parser)]
+#[command(name = "archive-tool")]
+#[command(about = "CLI tool for encryption, compression, and tarballs.")]
+#[command(version = "0.1")]
+struct Cli {
+    /// Input File or Directory.
+    #[arg(required = true)]
+    input: PathBuf,
+
+    /// Output file path.
+    #[arg(short, long)]
+    output: Option<PathBuf>,
+
+    /// Operations to perform.
+    /// Operations will performed in the order they are input.
+    #[arg(short = 'O', long = "operation", required = true)]
+    operations: Vec<Operation>,
+
+    /// Compression Algorithm.
+    #[arg(short = 'c', long, default_value = "gzip")]
+    compression: CompressionType,
+}
+
+#[derive(Clone, ValueEnum)]
+enum Operation {
+    /// Create a Tarball from an input directory.
+    Archive,
+    /// Extract a Tarball.
+    Extract,
+    /// Compress a file.
+    Compress,
+    /// Decompress a file.
+    Decompress,
+    /// Encrypt a file, currently only supports AES-256-GCM-SIV.
+    /// You will be prompted for a password.
+    Encrypt,
+    /// Decrypt a file.
+    /// You will be prompted for a password
+    Decrypt,
+    /// Automatically perform operations based on input.
+    Auto,
+}
 
 fn main() {
-    let input = std::path::PathBuf::from_str("/Users/zachariahdjaballah/Desktop/boots.bin").expect(":(");
-    //let output2 = std::path::PathBuf::from_str("/Users/zachariahdjaballah/Desktop/shrek.bin").expect(":(");
-    let output = std::path::PathBuf::from_str("/Users/zachariahdjaballah/Desktop/boots2.jpg").expect("ugh");
-
-    //let operation = compression::Operation::Decompress;
-
-    //let output2 = std::path::PathBuf::from_str("/Users/zachariahdjaballah/Desktop/shrek.xz").expect("ugh");
-
-    let (reader, writer) = compression::create_streams(&input, &output).expect("why I made this?");
-
-    //let key = generate_raw_symmetric_key();
-
-    //encryption::aes::encrypt(reader, writer, &key, 1024 * 64);
- 
-    let mut key_bytes: [u8; 32] = [0u8; 32];
-
-    let data = String::from("79ece439df881fcca154571510572ba0f74f1dc65d250e5e49af2f944007665a");
-
-    hex::decode_to_slice(data, &mut key_bytes).expect("didnt decode bytes");
-
-    encryption::aes::decrypt(reader, writer, &key_bytes);
-    //compression::xz::xz_operation(output, input, operation);
-
-
-
+    let cli = Cli::parse();
+    //let password = rpassword::prompt_password("Enter Password: ").unwrap();
+    //let re_enter_password = rpassword::prompt_password("Confirm Password: ").unwrap();
+    //if password == re_enter_password {
+    //    println!("Password accepted");
+    //} else {
+    //    println!("Password denied");
+    //}
+    //
 }

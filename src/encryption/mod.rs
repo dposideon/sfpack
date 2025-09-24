@@ -1,15 +1,16 @@
 pub mod aes;
 pub mod keygen;
-pub mod rsa;
 
-use crate::file_handling::{self, metadata_handler::FileMetadata};
+use bincode::{Decode, Encode};
+use serde::{Deserialize, Serialize};
 
 pub const NONCE_SIZE: usize = 12;
 
-pub struct EncryptedFileHandler {
-    pub nonce: [u8; NONCE_SIZE],
-    pub metadata: FileMetadata
-
+#[derive(Debug, Serialize, Deserialize, Encode, Decode)]
+pub enum KeyType {
+    Raw,
+    Sha,
+    Kdf,
 }
 
 pub fn encrypt_file() {
