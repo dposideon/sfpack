@@ -4,8 +4,6 @@ use std::fs::{File, Metadata};
 use std::io::{BufReader, BufWriter, Read, Write};
 use std::path::{Path, PathBuf};
 
-use crate::encryption::KeyType;
-
 const HEADER_LEN: usize = 26;
 
 #[derive(Serialize, Deserialize, Debug, Eq, PartialEq, bincode::Encode, bincode::Decode)]

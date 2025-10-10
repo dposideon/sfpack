@@ -3,6 +3,7 @@
 mod compression;
 mod encryption;
 mod file_handling;
+mod pipeline;
 
 use std::fs::File;
 use std::io::{self, BufReader, BufWriter, Read, Write};
@@ -18,11 +19,10 @@ use infer::get_from_path;
 
 use clap::{command, Parser, Subcommand, ValueEnum};
 use phf::phf_map;
-use rpassword;
 
 #[derive(Parser)]
 #[command(name = "archive-tool")]
-#[command(about = "CLI tool for encryption, compression, and tarballs.")]
+#[command(about = "CLI tool for encryption, compression, and archives.")]
 #[command(version = "0.1")]
 struct Cli {
     /// Input File or Directory.
@@ -34,13 +34,12 @@ struct Cli {
     output: Option<PathBuf>,
 
     /// Operations to perform.
-    /// Operations will performed in the order they are input.
     #[arg(short = 'O', long = "operation", required = true)]
     operations: Vec<Operation>,
 
     /// Compression Algorithm.
     #[arg(short = 'c', long, default_value = "gzip")]
-    compression: CompressionType,
+    compression: Option<CompressionType>,
 }
 
 #[derive(Clone, ValueEnum)]

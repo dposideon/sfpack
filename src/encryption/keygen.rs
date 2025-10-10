@@ -27,3 +27,19 @@ pub fn generate_salt() -> [u8; 16] {
     let salt_hex = hex::encode(salt);
     salt
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_generate_symmetric_key_from_kdf_determininstic() {
+        let password = "test".to_string();
+        let salt = generate_salt();
+
+        let key1 = generate_symmetric_key_from_kdf(password.clone(), &salt);
+        let key2 = generate_symmetric_key_from_kdf(password, &salt);
+
+        assert_eq!(key1, key2, "Password Hashing is not deterministic.")
+    }
+}

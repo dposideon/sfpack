@@ -3,12 +3,7 @@ use aes_gcm_siv::{
     Aes256GcmSiv, Error, Key, Nonce,
 };
 use rand::{rngs::OsRng, RngCore};
-use std::{
-    io::{self, Read, Result, Write},
-    usize,
-};
-
-//use std::error::Error;
+use std::io::{self, Read, Result, Write};
 
 pub struct EncryptWriter<W: Write> {
     inner: W,
@@ -36,7 +31,7 @@ impl<W: Write> EncryptWriter<W> {
     }
 
     fn derive_nonce(&self) -> Nonce {
-        let mut nonce_bytes = [0u8, 12];
+        let mut nonce_bytes = [0u8; 12];
         nonce_bytes[..8].copy_from_slice(&self.salt);
         nonce_bytes[8..].copy_from_slice(&self.counter.to_be_bytes());
         Nonce::from_slice(&nonce_bytes).clone()
