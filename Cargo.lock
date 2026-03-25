@@ -104,29 +104,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "archive-tool"
-version = "0.1.0"
-dependencies = [
- "aes-gcm-siv",
- "argon2",
- "bincode",
- "bzip2",
- "clap",
- "flate2",
- "hex",
- "infer",
- "liblzma",
- "lz4_flex",
- "phf",
- "rand",
- "rpassword",
- "serde",
- "tar",
- "tokio",
- "walkdir",
-]
-
-[[package]]
 name = "argon2"
 version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -887,6 +864,29 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn",
+]
+
+[[package]]
+name = "sfpack"
+version = "0.1.0"
+dependencies = [
+ "aes-gcm-siv",
+ "argon2",
+ "bincode",
+ "bzip2",
+ "clap",
+ "flate2",
+ "hex",
+ "infer",
+ "liblzma",
+ "lz4_flex",
+ "phf",
+ "rand",
+ "rpassword",
+ "serde",
+ "tar",
+ "tokio",
+ "walkdir",
 ]
 
 [[package]]

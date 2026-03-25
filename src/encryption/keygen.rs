@@ -28,6 +28,17 @@ pub fn generate_salt() -> [u8; 16] {
     salt
 }
 
+pub fn get_password() -> Option<String> {
+    let password1 = rpassword::prompt_password("Please Enter Your Password:").unwrap();
+    let password2 = rpassword::prompt_password("Please Re-Enter Your Password:").unwrap();
+
+    if password1 == password2 {
+        Some(password1)
+    } else {
+        None
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
